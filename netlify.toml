@@ -1,0 +1,13 @@
+[build]
+  # Tell Netlify to treat the backend directory as the build environment
+  base = "backend"
+  # Path to the frontend files, relative to the base directory (backend/../frontend)
+  publish = "../frontend"
+  # Path to the Netlify functions folder, relative to the base directory (backend/functions)
+  functions = "functions"
+
+[[redirects]]
+  # Redirect any backend API calls internally to our Express serverless function
+  from = "/api/*"
+  to = "/.netlify/functions/api"
+  status = 200
